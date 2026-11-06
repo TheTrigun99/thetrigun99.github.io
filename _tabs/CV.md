@@ -17,9 +17,16 @@ order: 1
 ## Education
 
 <details open>
-  <summary><strong>Internship VILAB - HYU (08/2026 – 02/2027)</strong></summary>
+  <summary><strong>Research Internship VILAB - HYU (08/2026 – 0?/2027)</strong></summary>
   <p>
-    Working on reflection removal
+    Working on Reflection Removal.
+  </p>
+</details>
+
+<details open>
+  <summary><strong>Hanyang University (HYU) (03/2026 – 07/2026)</strong></summary>
+  <p>
+    Exchange student
   </p>
 </details>
 
