@@ -67,10 +67,24 @@
 #v(0.6em)
 
 #text(size: 10.2pt)[
-  Engineering student at CentraleSupélec, working towards research in computer
-  vision (image restoration, generative modelling). I learn methods by
-  reimplementing them from scratch.
+  Engineering student at CentraleSupélec, working in computer vision (image
+  restoration, generative modelling). I build methods from the ground up, both
+  to publish and to understand what makes them work.
 ]
+
+// ───────────────────────────────── publications ─────────────────────────────
+
+#section[Publications]
+
+#entry(
+  [*LiDeR: Linear-Light Synthesis and Detail-Preserving Diffusion for Reflection
+   Removal*],
+  [Nov 2026],
+)
+#items(
+  [S. Lee\*, D. Aupretre\*, T. H. Kim. Under review, *CVPR 2027*.
+   #h(0.4em) \*Equal contribution.],
+)
 
 // ───────────────────────────────── research ─────────────────────────────────
 
@@ -82,8 +96,14 @@
   detail: [Seoul, South Korea · Advisor: Prof. Tae Hyun Kim],
 )
 #items(
-  [Single-image reflection removal: separating the transmitted scene from the
-   reflection in a photograph taken through glass.],
+      [Removing reflections from photographs taken through glass, from a single
+   image.],
+  [Built the simulator that generates the training data: starting from RAW
+   photographs, it reproduces what the glass and then the camera do to the
+   light.],
+  [Tested its design choices one at a time: the main gain comes from adding the
+   reflection before the camera processes the image rather than after. The
+   resulting model ranks first on the three standard benchmarks.]
 )
 
 // ───────────────────────────────── education ────────────────────────────────
@@ -107,7 +127,7 @@
   detail: [Two-year intensive preparation for the French _grandes écoles_ entrance examinations.],
 )
 #items(
-  [Admitted to École Polytechnique, CentraleSupélec and Mines Paris -- PSL.],
+  [Admitted to *École Polytechnique*, CentraleSupélec and Mines Paris -- PSL.],
 )
 
 #entry(
@@ -136,13 +156,13 @@
 )
 
 #entry(
-  [*Gap-safe screening rules for the LASSO* — paper reproduction],
+  [*Gap-safe screening for the LASSO* — solver for the $p >> n$ regime],
   [2026],
 )
 #items(
-  [Reproduced Fercoq, Gramfort & Salmon, _Mind the Duality Gap: Safer Rules for
-   the Lasso_ (ICML 2015): safe screening driven by the duality gap, inside a
-   coordinate-descent solver.],
+  [Built the duality-gap safe region of Fercoq, Gramfort & Salmon (ICML 2015)
+   into a coordinate-descent solver, deriving the dual problem and using the gap
+   as the stopping criterion.],
   [On the Leukemia dataset, cut solver runtime from ten minutes to eighty
    seconds in pure NumPy, matching scikit-learn's regularisation path.],
 )

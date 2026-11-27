@@ -36,6 +36,36 @@ p:has(img) + p > em:only-child {
   margin-bottom: 1rem;
 }
 
+/* CV download button.
+   Scoped as `.content a.cv-download` to outrank Chirpy's `.content
+   a:not(.img-link)` underline rule; custom.css loads after the theme CSS, so
+   the equal-specificity tie resolves here. The hover colour needs !important
+   because Chirpy's %link-hover sets `color: #d2603a !important`. */
+.content a.cv-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--link-color);
+  border-radius: 0.4rem;
+  color: var(--link-color);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.content a.cv-download:hover,
+.content a.cv-download:focus {
+  background-color: var(--link-color);
+  border-color: var(--link-color);
+  color: var(--card-bg) !important;
+  text-decoration: none;
+}
+
 /* Bold variants */
 .red-bold {
   color: #e74c3c;

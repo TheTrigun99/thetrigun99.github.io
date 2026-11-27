@@ -12,6 +12,10 @@ order: 1
 ✉️ damien.aupretre@student-cs.fr  
 🐙 TheTrigun99 - github
 
+<a class="cv-download" href="{{ '/assets/cv/Damien_Aupretre_Resume.pdf' | relative_url }}" download>
+  <i class="fas fa-download"></i> Download CV (PDF)
+</a>
+
 ---
 
 ## Education
@@ -20,6 +24,8 @@ order: 1
   <summary><strong>Research Internship VILAB - HYU (08/2026 – 0?/2027)</strong></summary>
   <p>
     Working on Reflection Removal.
+    <br>
+    11/2026: 1 paper submitted to CVPR 2027 (co first author).
   </p>
 </details>
 
