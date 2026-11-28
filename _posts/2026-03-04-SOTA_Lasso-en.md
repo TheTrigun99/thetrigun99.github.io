@@ -11,7 +11,7 @@ permalink: /posts/SOTA_lasso/
 
 ## Introduction
 
-The classical LASSO solver based on coordinate descent quickly becomes expensive when the number of variables is much larger than the number of observations ($p≫n$).  
+The classical LASSO solver based on coordinate descent quickly becomes expensive when the number of variables is much larger than the number of observations ($p \gg n$).  
 Modern implementations speed up this solver using screening rules, which safely eliminate variables whose optimal coefficient is zero.  
 In this post, I implement and explain the paper [Mind the Duality Gap: Safer Rules for the Lasso](https://arxiv.org/pdf/1505.03410), which leverages the duality gap to build convergent safe regions and significantly reduce the cost of the solver.
 
@@ -149,7 +149,7 @@ In conclusion, the safe region is:
 $$
 C'=B\!\left(\theta,\left(\tilde{R}_{\lambda}(\theta)^2 - \hat{R}_{\lambda}(\beta)^2\right)^{1/2}\right)
 $$
-where the radius equals $\|\theta_{int}-\theta\|$ (see Figure 1).
+where the radius equals $\|\theta_{int}-\theta\|$ (see Figure 1 of the paper).
 ### What is $\theta$?
 
 A brief note on the $\theta$ we fixed earlier.  
@@ -178,7 +178,7 @@ You can find the full code in my [GitHub repo](https://github.com/TheTrigun99/ml
 Recall that the algorithm runs *inside* the solver, but the solver itself does not change. The coordinate descent algorithm is unchanged: we simply add screening that removes passive variables so that the solver only updates the active ones.
 
 Here is the pseudocode from the paper:
-![alt text](assets/img/lasso/image.png)
+![Gap-Safe screening pseudocode](/assets/img/lasso/image.png)
 
 I did not mention warm-starting earlier: it consists of initializing $\beta_{k+1}$ from $\beta_k$ rather than from zero (this is valid in practice because for two close values of $\lambda$, the successive LASSO solutions are generally close. This makes warm-starting very effective along the regularization path).
 
@@ -201,8 +201,7 @@ Following the pseudocode, we start by computing the active/passive set and $\the
     def safe_active_set(self,theta,beta,a,rho):
         gap = self.gap(beta,theta,a,rho)
         r = np.sqrt(2 * gap)/a
-        scores = np.abs(self.Xc.T @ theta) + 
-                r * np.sqrt(self.Xn2)
+        scores = np.abs(self.Xc.T @ theta) + r * np.sqrt(self.Xn2)
 
         active = np.where(scores >= 1)[0]
         z_passiv = np.where(scores < 1)[0]
@@ -224,11 +223,10 @@ Following the pseudocode, we start by computing the active/passive set and $\the
 {% endhighlight %}
 
 `gap` computes the duality gap — note that the residual $\rho$ is passed as an argument!  
-`safe_active_set` computes our safe region $C$ using the two functions above.
+`safe_active_set` computes our safe region $C$ using `gap` above.
 
 {% highlight python %}
-        scores = np.abs(self.Xc.T @ theta) + 
-                r * np.sqrt(self.Xn2)
+        scores = np.abs(self.Xc.T @ theta) + r * np.sqrt(self.Xn2)
         active = np.where(scores >= 1)[0]
         z_passiv = np.where(scores < 1)[0]
 {% endhighlight %}
@@ -307,12 +305,12 @@ On the Leukemia dataset, the implementation with dynamic screening significantly
 It remains considerably slower than sklearn, which benefits from a highly optimized low-level implementation.  
 The goal here is therefore not to compete with sklearn on raw speed, but to correctly reproduce the paper's idea and demonstrate its concrete impact on the solver.  
 Below is the LASSO path produced by our code, which matches the one obtained with sklearn:
-![image](assets/img/lasso/saferule.webp)
+![LASSO regularization path with Gap-Safe screening](/assets/img/lasso/saferule.webp)
 
 ## Resources
 
 - [Convex Optimization, Boyd and Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/)
-- A. Ndiaye, O. Fercoq, A. Gramfort, J. Salmon.  
+- O. Fercoq, A. Gramfort, J. Salmon.  
    *Mind the Duality Gap: Safer Rules for the Lasso*.  
-   ICML 2017.  
-   https://arxiv.org/abs/1505.03410
+   ICML 2015.  
+   [arxiv.org/abs/1505.03410](https://arxiv.org/abs/1505.03410)
