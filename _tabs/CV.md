@@ -37,7 +37,7 @@ order: 1
 </details>
 
 <details open>
-  <summary><strong>Master of Engineering — CentraleSupélec (2024 – 2027)</strong></summary>
+  <summary><strong>Master of Engineering — CentraleSupélec (2024 – 2028)</strong></summary>
   <p>
     Part of Université Paris-Saclay, ranked #12 worldwide (QS 2024).
   </p>
