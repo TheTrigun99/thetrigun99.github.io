@@ -96,14 +96,22 @@
   detail: [Seoul, South Korea · Advisor: Prof. Tae Hyun Kim],
 )
 #items(
-      [Removing reflections from photographs taken through glass, from a single
-   image.],
-  [Built the simulator that generates the training data: starting from RAW
-   photographs, it reproduces what the glass and then the camera do to the
-   light.],
-  [Tested its design choices one at a time: the main gain comes from adding the
-   reflection before the camera processes the image rather than after. The
-   resulting model ranks first on the three standard benchmarks.]
+  [_Co-first author on *LiDeR* (submitted to *CVPR 2027*), a single-step
+   pixel-space diffusion framework for single-image reflection removal._],
+  [*Physics-based RAW-to-sRGB simulator:* Architected and optimized a
+   linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK \/
+   ACR3 tone curve) modeling Fresnel reflectance, thin-lens defocus,
+   double-glazing ghosting, and a randomized ISP pipeline to generate *245k
+   training pairs* from 8.5k RAW photos and 2k HDR panoramas.],
+  [*Controlled scientific ablations:* Isolated linear-light vs. sRGB mixing at
+   matched reflection strength, proving *\+1.8 to \+3.4 dB PSNR* gains across
+   real benchmarks; showed that retraining published architectures (RDNet,
+   PRISM, DSIT) on our data improves all models by up to *\+2.09 dB*.],
+  [*Model design & restoration analysis:* Contributed ideas and
+   frequency-domain analyses to our 0.8B pixel-space diffusion transformer \+
+   lightweight detail refiner (PDR), achieving *SOTA on Real20, Nature20, SIR2*
+   and *\+1.53 dB PSNR* on OpenRR-1k (*37.5 ms* inference on RTX 4090, *18.7×
+   faster* than 20B WindowSeat).],
 )
 
 // ───────────────────────────────── education ────────────────────────────────
