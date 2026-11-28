@@ -21,7 +21,7 @@ lang: en
 
 title: Damien Aupretre # the main title
 
-tagline: Currently - doing diffusion models # it will display as the subtitle
+tagline: "M.S. Student (CentraleSupélec) · Research Intern @ VILAB · Computer Vision, Computational Photography & Generative Modeling" # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
   Personal Website/Blog
@@ -47,7 +47,7 @@ social:
     - https://github.com/TheTrigun99 # change to your GitHub homepage
     # Uncomment below to add more social links
     # - https://www.facebook.com/username
-    - https://www.linkedin.com/in/www.linkedin.com/in/damien-aupretre
+    - https://www.linkedin.com/in/damien-aupretre
 
 # Site Verification Settings
 webmaster_verifications:

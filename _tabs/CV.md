@@ -108,7 +108,7 @@ order: 1
 ## Languages
 
 <details open>
-  <summary><strong>Languagues</strong></summary>
+  <summary><strong>Languages</strong></summary>
   <ul>
     <li><strong>French</strong> — Native</li>
     <li><strong>German</strong> — Fluent (C1-certified)</li>
