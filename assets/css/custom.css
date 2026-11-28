@@ -21,9 +21,85 @@
   color: #7f8c8d;
 }
 
-/* Center all images in posts */
+/* Sidebar layout fix: prevent profile/tagline from ever overlapping navigation */
+#sidebar .profile-wrapper {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+#sidebar .site-title {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+#sidebar .site-subtitle {
+  height: auto !important;
+  max-height: none !important;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-top: 0.4rem;
+  overflow: visible;
+}
+
+#sidebar nav {
+  flex: 1 0 auto !important;
+}
+
+#sidebar .sidebar-bottom {
+  flex: 0 0 auto !important;
+}
+
+/* Sidebar language switcher */
+#sidebar .sidebar-lang {
+  flex: 0 0 auto;
+  width: 100%;
+  padding-left: 2rem;
+  padding-right: 1rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  gap: 0.4rem;
+}
+
+@media all and (min-width: 1650px) {
+  #sidebar .sidebar-lang {
+    padding-left: 2.75rem;
+  }
+}
+
+#sidebar .sidebar-lang a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 0.4rem;
+  border: 1px solid var(--sidebar-border-color);
+  background-color: var(--sidebar-btn-bg);
+  color: var(--sidebar-muted-color);
+  text-decoration: none;
+}
+
+#sidebar .sidebar-lang a.active,
+#sidebar .sidebar-lang a:hover {
+  color: var(--sidebar-active-color);
+  background-color: var(--sidebar-hover-bg);
+  border-color: var(--sidebar-muted-color);
+}
+
+/* Center all images in posts without double-shifting Chirpy's .popup links */
 p:has(img) {
   text-align: center;
+}
+
+main p > a.popup:not(.normal):not(.left):not(.right) {
+  left: auto;
+  transform: none;
 }
 
 /* Image captions: italics immediately after an image paragraph */

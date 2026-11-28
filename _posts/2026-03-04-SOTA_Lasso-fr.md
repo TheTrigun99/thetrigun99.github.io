@@ -1,5 +1,6 @@
 ---
 title: "Mind the dual gap, LASSO"
+description: "Implémentation en NumPy des règles de Gap-Safe screening (Fercoq, Gramfort & Salmon) pour le LASSO en grande dimension (p ≫ n), divisant le temps de calcul par plus de 7 sur Leukemia."
 categories: ML
 tags: [ML]
 toc: true

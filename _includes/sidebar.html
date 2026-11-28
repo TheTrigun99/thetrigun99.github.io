@@ -40,6 +40,18 @@
     </ul>
   </nav>
 
+  <div class="sidebar-lang" aria-label="Language switcher">
+    {% for language in site.languages %}
+      {% capture lang_url %}{% if language != site.default_lang %}/{{ language }}{% endif %}{{ page.url }}{% endcapture %}
+      <a
+        {% static_href -%}
+        href="{{ lang_url }}"
+        {% endstatic_href %}
+        class="{% if language == site.active_lang %}active{% endif %}"
+      >{{ language | upcase }}</a>
+    {% endfor %}
+  </div>
+
   <div class="sidebar-bottom d-flex flex-wrap  align-items-center w-100">
     {% unless site.theme_mode %}
       <button type="button" class="btn btn-link nav-link" aria-label="Switch Mode" id="mode-toggle">

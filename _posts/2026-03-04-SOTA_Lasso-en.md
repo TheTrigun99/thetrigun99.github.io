@@ -1,5 +1,6 @@
 ---
 title: "Mind the dual gap, LASSO"
+description: "Implementing Fercoq, Gramfort & Salmon's Gap-Safe screening rules for high-dimensional LASSO (p ≫ n) in NumPy, cutting Leukemia runtime from 10+ min to 80 s."
 categories: ML
 tags: [ML]
 toc: true

@@ -21,7 +21,7 @@ lang: en
 
 title: Damien Aupretre # the main title
 
-tagline: "M.Eng. Student (CentraleSupélec) · Research Intern @ VILAB · Computer Vision, Computational Photography & Generative Modeling" # it will display as the subtitle
+tagline: "CentraleSupélec · Research Intern @ VILAB · Computer Vision & Generative Modeling" # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
   Personal website and technical blog of Damien Aupretre — Computer Vision, Computational Photography, and Generative Modeling.
@@ -33,8 +33,8 @@ description: >- # used by seo meta and the atom feed
 github:
   username: TheTrigun99 # change to your GitHub username
 
-twitter:
-  username: # change to your Twitter username
+# twitter:
+#   username: # change to your Twitter username
 
 social:
   # Change to your full name.
