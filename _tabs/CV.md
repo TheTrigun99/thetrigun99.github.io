@@ -7,7 +7,7 @@ order: 1
 
 # Damien Aupretre
 
-Engineering student at **CentraleSupélec**, working in computer vision (image restoration, computational photography, generative modeling). I build methods from the ground up, both to publish and to understand what makes them work.
+Engineering student at **CentraleSupélec**, working in computer vision (image restoration, generative modeling).
 
 [damien.aupretre@student-cs.fr](mailto:damien.aupretre@student-cs.fr) · +33 7 67 91 90 60 · +82 10 64 69 27 63 · [GitHub](https://github.com/TheTrigun99) · [LinkedIn](https://www.linkedin.com/in/damien-aupretre)
 
@@ -19,7 +19,8 @@ Engineering student at **CentraleSupélec**, working in computer vision (image r
 
 ## Publications
 
-**Co-first author on a manuscript under review** — Single-image reflection removal via physics-based linear-light synthesis and pixel-space diffusion *(title and quantitative details omitted during double-blind review)*.
+**Physics-Based Data Synthesis and Diffusion for Image Restoration** *(under review)*  
+Co-first author (VILAB, Hanyang University). Title and venue omitted to preserve double-blind review.
 
 ---
 
@@ -28,9 +29,9 @@ Engineering student at **CentraleSupélec**, working in computer vision (image r
 ### Research Intern — VILAB, Hanyang University *(Aug 2026 – present)*
 *Seoul, South Korea · Advisor: Prof. Tae Hyun Kim*
 
-- **Physics-based RAW-to-sRGB simulator:** Architected and optimized a large-scale linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK) modeling Fresnel reflectance, thin-lens defocus, double-glazing ghosting, and randomized ISP rendering from RAW photographs and HDR panoramas.
-- **Controlled domain ablations:** Designed controlled experiments isolating linear-light vs. sRGB mixing at matched reflection strength, demonstrating substantial cross-architecture PSNR gains across real-world benchmarks.
-- **Model design & restoration analysis:** Contributed ideas and frequency-domain / detail-preservation analyses for a compact single-step pixel-space diffusion restoration model with real-time GPU inference.
+- **Physics-based RAW-to-sRGB simulator:** Architected and optimized a linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK) modeling realistic optical degradations and a randomized ISP pipeline to generate large-scale synthetic training pairs from RAW photos and HDR panoramas.
+- **Controlled scientific ablations:** Isolated linear-light vs. sRGB data synthesis under matched degradation strength, demonstrating consistent PSNR gains across real-world benchmarks and improved performance when retraining published restoration architectures on our synthetic data.
+- **Model analysis & prototyping:** Diagnosed restoration failure modes in a pixel-space diffusion transformer and prototyped a corrective module that directly informed the final refinement architecture, achieving strong restoration fidelity with fast inference on consumer GPUs.
 
 ---
 
@@ -54,15 +55,15 @@ Engineering student at **CentraleSupélec**, working in computer vision (image r
 ### [Diffusion Models from Scratch — DDPM, DDIM, Classifier-Free Guidance]({{ '/posts/DDPM/' | relative_url }}) *(2026)*
 - Implemented denoising diffusion in PyTorch with a U-Net denoiser trained on MNIST ([code](https://github.com/TheTrigun99/ProjectsDL)).
 - Studied the model by ablation rather than scaling: trained the denoiser with time conditioning removed and compared the simple loss against ELBO weighting.
-- Implemented DDIM's deterministic sampler, reaching comparable fidelity in a fifth of the sampling steps, and added classifier-free guidance for class-conditional generation.
+- Implemented DDIM's deterministic sampler, reaching comparable fidelity in 5× fewer sampling steps, and added classifier-free guidance for class-conditional generation.
 
 ### [Gap-Safe Screening for the LASSO — Solver for the p ≫ n Regime]({{ '/posts/SOTA_lasso/' | relative_url }}) *(2026)*
 - Built the duality-gap safe region of Fercoq, Gramfort & Salmon (ICML 2015) into a coordinate-descent solver, deriving the dual problem and using the duality gap as the stopping criterion ([code](https://github.com/TheTrigun99/mlfromscratch/tree/main/lasso)).
-- On the Leukemia dataset, cut solver runtime from over 10 minutes to 80 seconds in pure NumPy, matching scikit-learn's regularization path.
+- On the Leukemia dataset, cut solver runtime from 10 min to 80 s (~7.5× speedup) in pure NumPy, matching scikit-learn's regularization path.
 
 ### Multimodal Genomic Biomarkers for Pediatric Brain Tumors — CentraleSupélec *(2025)*
 - Compared sparse classification methods (LASSO logistic regression, Sparse Discriminant Analysis, SGCCA) on joint gene-expression and DNA-alteration data.
-- Narrowed 15,000+ genomic variables down to a small set of interpretable biomarkers per tumor class.
+- Narrowed 15,000 genomic variables down to a small set of interpretable biomarkers per tumor class.
 
 ### [Word2Vec Skip-Gram with Negative Sampling, from Scratch]({{ '/posts/word2vec/' | relative_url }}) *(2025)*
 - Implemented the full NumPy training pipeline, replacing the intractable full-vocabulary softmax with negative sampling and subsampling ([code](https://github.com/TheTrigun99/Word2vecfscratch)).
@@ -80,6 +81,6 @@ Engineering student at **CentraleSupélec**, working in computer vision (image r
 
 ## Skills
 
-- **Programming:** Python (PyTorch, NumPy, pandas, scikit-learn), R, LaTeX, Git
+- **Programming:** Python (PyTorch, NumPy, pandas, scikit-learn), LibRaw, Adobe DNG SDK, R, LaTeX, Git
 - **Methods:** Computer vision, image restoration, computational photography, deep learning, generative modeling (diffusion, flow matching), convex optimization, sparse and high-dimensional statistics
 - **Languages:** French (native), German (fluent, C1 certified), English (fluent)

@@ -76,13 +76,12 @@
 #section[Publications]
 
 #entry(
-  [*LiDeR: Linear-Light Synthesis and Detail-Preserving Diffusion for Reflection
-   Removal*],
-  [Nov 2026],
+  [*Physics-Based Data Synthesis and Diffusion for Image Restoration*],
+  [Under review],
 )
 #items(
-  [S. Lee\*, D. Aupretre\*, T. H. Kim. Under review, *CVPR 2027*.
-   #h(0.4em) \*Equal contribution.],
+  [Co-first author (VILAB, Hanyang University). Title and venue omitted to
+   preserve double-blind review.],
 )
 
 // ───────────────────────────────── research ─────────────────────────────────
@@ -95,21 +94,19 @@
   detail: [Seoul, South Korea · Advisor: Prof. Tae Hyun Kim],
 )
 #items(
-  [_Co-first author on *LiDeR* (submitted to *CVPR 2027*), a single-step
-   pixel-space diffusion framework for single-image reflection removal._],
   [*Physics-based RAW-to-sRGB simulator:* Architected and optimized a
-   linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK \/
-   ACR3 tone curve) modeling Fresnel reflectance, thin-lens defocus,
-   double-glazing ghosting, and a randomized ISP pipeline to generate *245k
-   training pairs* from 8.5k RAW photos and 2k HDR panoramas.],
-  [*Controlled scientific ablations:* Isolated linear-light vs. sRGB mixing at
-   matched reflection strength, proving *\+1.8 to \+3.4 dB PSNR* gains across
-   real benchmarks; showed that retraining published architectures (RDNet,
-   PRISM, DSIT) on our data improves all models by up to *\+2.09 dB*.],
-  [*Model design & restoration analysis:* Contributed ideas to our 0.8B pixel-space diffusion transformer \+
-   lightweight detail refiner (PDR), achieving *SOTA on Real20, Nature20, SIR2*
-   and *\+1.53 dB PSNR* on OpenRR-1k (*37.5 ms* inference on RTX 4090, *18.7×
-   faster* than 20B WindowSeat).],
+   linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK)
+   modeling realistic optical degradations and a randomized ISP pipeline to
+   generate large-scale synthetic training pairs from RAW photos and HDR
+   panoramas.],
+  [*Controlled scientific ablations:* Isolated linear-light vs. sRGB data
+   synthesis under matched degradation strength, demonstrating consistent PSNR
+   gains across real-world benchmarks and improved performance when retraining
+   published restoration architectures on our synthetic data.],
+  [*Model analysis & prototyping:* Diagnosed restoration failure modes in a
+   pixel-space diffusion transformer and prototyped a corrective module that
+   directly informed the final refinement architecture, achieving strong
+   restoration fidelity with fast inference on consumer GPUs.],
 )
 
 // ───────────────────────────────── education ────────────────────────────────
@@ -160,8 +157,8 @@
   [Studied the model by ablation rather than by scaling it: trained the denoiser
    with the time conditioning removed, and compared the simple loss against the
    ELBO weighting.],
-  [Implemented DDIM's deterministic sampler, reaching comparable fidelity in a
-   fifth of the sampling steps, and added classifier-free guidance for
+  [Implemented DDIM's deterministic sampler, reaching comparable fidelity in
+   5× fewer sampling steps, and added classifier-free guidance for
    class-conditional generation.],
 )
 
@@ -173,8 +170,8 @@
   [Built the duality-gap safe region of Fercoq, Gramfort & Salmon (ICML 2015)
    into a coordinate-descent solver, deriving the dual problem and using the gap
    as the stopping criterion.],
-  [On the Leukemia dataset, cut solver runtime from ten minutes to eighty
-   seconds in pure NumPy, matching scikit-learn's regularization path.],
+  [On the Leukemia dataset, cut solver runtime from 10 min to 80 s
+   (\~7.5× speedup) in pure NumPy, matching scikit-learn's regularization path.],
 )
 
 #entry(
@@ -185,7 +182,7 @@
   [Compared sparse classification methods: LASSO logistic regression, sparse
    discriminant analysis, SGCCA, on joint gene-expression and DNA-alteration
    data.],
-  [Narrowed fifteen thousand genomic variables down to a small set of
+  [Narrowed 15,000 genomic variables down to a small set of
    interpretable biomarkers per tumor class.],
 )
 
@@ -227,7 +224,7 @@ Ridge and LASSO regression, gap-safe screening, Word2Vec, DDPM/DDIM.
   column-gutter: 0.9em,
   row-gutter: 0.45em,
   text(size: 10.1pt)[*Programming*],
-  text(size: 10.1pt)[Python (PyTorch, NumPy, pandas), R, LaTeX, Git],
+  text(size: 10.1pt)[Python (PyTorch, NumPy, pandas, scikit-learn), LibRaw, Adobe DNG SDK, R, LaTeX, Git],
 
   text(size: 10.1pt)[*Methods*],
   text(size: 10.1pt)[Deep learning, generative modeling (diffusion, flow
