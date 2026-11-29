@@ -3,7 +3,7 @@
 
 #set page(
   paper: "a4",
-  margin: (x: 1.9cm, top: 1.6cm, bottom: 1.5cm),
+  margin: (x: 1.7cm, top: 1.2cm, bottom: 1.1cm),
 )
 #set text(font: "Libertinus Serif", size: 10.5pt, lang: "en", hyphenate: false)
 #set par(justify: true, leading: 0.58em, spacing: 0.62em)
@@ -12,7 +12,7 @@
 #let rule = line(length: 100%, stroke: 0.5pt + rgb("#444"))
 
 #let section(name) = {
-  v(1.15em, weak: true)
+  v(0.95em, weak: true)
   block(breakable: false)[
     #text(size: 10pt, weight: "bold", tracking: 0.12em)[#upper(name)]
     #v(-0.48em)
@@ -24,7 +24,7 @@
 // Title flush left, dates flush right, optional italic sub-line beneath.
 // The sub-line is a second grid row so it can never collide with the title.
 #let entry(title, date, detail: none) = {
-  v(0.72em, weak: true)
+  v(0.6em, weak: true)
   block(breakable: false)[
     #grid(
       columns: (1fr, auto),
@@ -68,8 +68,7 @@
 
 #text(size: 10.2pt)[
   Engineering student at CentraleSupélec, working in computer vision (image
-  restoration, generative modelling). I build methods from the ground up, both
-  to publish and to understand what makes them work.
+  restoration, generative modeling).
 ]
 
 // ───────────────────────────────── publications ─────────────────────────────
@@ -107,8 +106,7 @@
    matched reflection strength, proving *\+1.8 to \+3.4 dB PSNR* gains across
    real benchmarks; showed that retraining published architectures (RDNet,
    PRISM, DSIT) on our data improves all models by up to *\+2.09 dB*.],
-  [*Model design & restoration analysis:* Contributed ideas and
-   frequency-domain analyses to our 0.8B pixel-space diffusion transformer \+
+  [*Model design & restoration analysis:* Contributed ideas to our 0.8B pixel-space diffusion transformer \+
    lightweight detail refiner (PDR), achieving *SOTA on Real20, Nature20, SIR2*
    and *\+1.53 dB PSNR* on OpenRR-1k (*37.5 ms* inference on RTX 4090, *18.7×
    faster* than 20B WindowSeat).],
@@ -120,13 +118,17 @@
 
 #entry(
   [*CentraleSupélec*, Université Paris-Saclay — M.Eng. (_Diplôme d'Ingénieur_)],
-  [2024 -- 2027],
-  detail: [Coursework in machine learning, deep learning, statistics, optimisation and health data science.],
+  [2024 -- 2028],
+  detail: [Coursework in machine learning, deep learning, statistics, optimization and health data science.],
+)
+#items(
+  [Current GPA: 3.69 / 4.0.],
 )
 
 #entry(
   [*Hanyang University* — Exchange student],
   [Mar -- Jul 2026],
+  detail: [GPA: 4.10 / 4.50.],
 )
 
 #entry(
@@ -172,11 +174,11 @@
    into a coordinate-descent solver, deriving the dual problem and using the gap
    as the stopping criterion.],
   [On the Leukemia dataset, cut solver runtime from ten minutes to eighty
-   seconds in pure NumPy, matching scikit-learn's regularisation path.],
+   seconds in pure NumPy, matching scikit-learn's regularization path.],
 )
 
 #entry(
-  [*Multimodal genomic biomarkers for paediatric brain tumours* — CentraleSupélec],
+  [*Multimodal genomic biomarkers for pediatric brain tumors* — CentraleSupélec],
   [2025],
 )
 #items(
@@ -184,7 +186,7 @@
    discriminant analysis, SGCCA, on joint gene-expression and DNA-alteration
    data.],
   [Narrowed fifteen thousand genomic variables down to a small set of
-   interpretable biomarkers per tumour class.],
+   interpretable biomarkers per tumor class.],
 )
 
 #entry(
@@ -201,7 +203,7 @@
   [2023],
 )
 #items(
-  [Modelled the ejection of a ping-pong ball from a water-filled cup, from
+  [Modeled the ejection of a ping-pong ball from a water-filled cup, from
    capillarity and buoyancy.],
 )
 
@@ -211,7 +213,7 @@
 
 #set text(size: 10.1pt)
 #link("https://thetrigun99.github.io")[*thetrigun99.github.io*] — Notes on machine
-learning and generative modelling, in French and English. Each post pairs the
+learning and generative modeling, in French and English. Each post pairs the
 derivation with a from-scratch implementation
 (#link("https://github.com/TheTrigun99/ProjectsDL")[github.com/TheTrigun99/ProjectsDL]):
 Ridge and LASSO regression, gap-safe screening, Word2Vec, DDPM/DDIM.
@@ -228,8 +230,8 @@ Ridge and LASSO regression, gap-safe screening, Word2Vec, DDPM/DDIM.
   text(size: 10.1pt)[Python (PyTorch, NumPy, pandas), R, LaTeX, Git],
 
   text(size: 10.1pt)[*Methods*],
-  text(size: 10.1pt)[Deep learning, generative modelling (diffusion, flow
-  matching), convex optimisation, sparse and high-dimensional statistics],
+  text(size: 10.1pt)[Deep learning, generative modeling (diffusion, flow
+  matching), convex optimization, sparse and high-dimensional statistics],
 
   text(size: 10.1pt)[*Languages*],
   text(size: 10.1pt)[French (native), German (fluent, C1 certified), English (fluent)],

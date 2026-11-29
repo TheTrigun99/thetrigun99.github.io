@@ -157,7 +157,7 @@ où le rayon correspond à $\|\theta_{int}-\theta\|$ (cf. figure 1 de l'article)
 Un bref point sur le $\theta$ fixé plus haut.  
 On a fait l'hypothèse que l'on dispose d'un $\theta \in \Delta_X$, mais il faut encore en choisir un.  
 Avec les conditions KKT sur le problème dual, on sait que $\hat{\theta}(\lambda)$ est proportionnel au résidu : on construit donc à l'étape $k$ un vecteur $\theta_k$ à partir du résidu $\rho_k = y - X\beta_k$ et d'une constante $\alpha_k$ choisie de sorte que $\theta_k = \alpha_k \rho_k \in \Delta_X$.  
-On choisit $\alpha_k$ comme la meilleure mise à l'échelle du résidu $\rho_k$ qui reste dualement faisable — autrement dit, la projection du coefficient optimal non contraint sur l'intervalle de faisabilité imposé par $\Delta_X$.
+On choisit $\alpha_k$ comme la meilleure mise à l'échelle du résidu $\rho_k$ qui reste dualement faisable, autrement dit la projection du coefficient optimal non contraint sur l'intervalle de faisabilité imposé par $\Delta_X$.
 
 ### Construction de la safe region
 
@@ -224,7 +224,7 @@ Comme suggéré par le pseudo-code, on commence par calculer l'ensemble actif/pa
         return alpha * rho
 {% endhighlight %}
 
-`gap` calcule le *duality gap* — notez que l'on passe le résidu $\rho$ en argument !  
+`gap` calcule le *duality gap* (notez que l'on passe le résidu $\rho$ en argument !).  
 `safe_active_set` calcule notre *safe region* $C$ à l'aide de `gap` ci-dessus.
 
 {% highlight python %}

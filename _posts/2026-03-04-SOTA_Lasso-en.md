@@ -81,7 +81,7 @@ $$
 |x_j^{\top}\hat{\theta}(\lambda)| < 1
 $$
 
-The dual problem yields a unique solution and simple geometric conditions — the only catch is that we do not know the dual solution!
+The dual problem yields a unique solution and simple geometric conditions; the only catch is that we do not know the dual solution!
 
 ## Screening rules
 
@@ -156,7 +156,7 @@ where the radius equals $\|\theta_{int}-\theta\|$ (see Figure 1 of the paper).
 A brief note on the $\theta$ we fixed earlier.  
 Above, we assumed we have some $\theta \in \Delta_X$, but we still need to actually choose one.  
 From the KKT conditions on the dual problem, we know that $\hat{\theta}(\lambda)$ is proportional to the residual. At step $k$ we therefore build $\theta_k$ from the residual $\rho_k = y - X\beta_k$ and a constant $\alpha_k$ chosen so that $\theta_k = \alpha_k \rho_k \in \Delta_X$.  
-We pick $\alpha_k$ as the best scaling of $\rho_k$ that remains dually feasible — in other words, the projection of the unconstrained optimal coefficient onto the feasibility interval imposed by $\Delta_X$.
+We pick $\alpha_k$ as the best scaling of $\rho_k$ that remains dually feasible, in other words, the projection of the unconstrained optimal coefficient onto the feasibility interval imposed by $\Delta_X$.
 
 ### Building the safe region
 
@@ -223,7 +223,7 @@ Following the pseudocode, we start by computing the active/passive set and $\the
         return alpha * rho
 {% endhighlight %}
 
-`gap` computes the duality gap — note that the residual $\rho$ is passed as an argument!  
+`gap` computes the duality gap (note that the residual $\rho$ is passed as an argument!).  
 `safe_active_set` computes our safe region $C$ using `gap` above.
 
 {% highlight python %}

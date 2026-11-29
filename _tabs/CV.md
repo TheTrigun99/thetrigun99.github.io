@@ -19,28 +19,26 @@ Engineering student at **CentraleSupélec**, working in computer vision (image r
 
 ## Publications
 
-**LiDeR: Linear-Light Synthesis and Detail-Preserving Diffusion for Reflection Removal** *(Nov 2026)*  
-S. Lee\*, **D. Aupretre**\*, T. H. Kim. *Under review.* (\*Equal contribution)
+**Co-first author on a manuscript under review** — Single-image reflection removal via physics-based linear-light synthesis and pixel-space diffusion *(title and quantitative details omitted during double-blind review)*.
 
 ---
 
 ## Research Experience
 
 ### Research Intern — VILAB, Hanyang University *(Aug 2026 – present)*
-*Seoul, South Korea · Advisor: Prof. Tae Hyun Kim*  
-Co-first author on **LiDeR**, a single-step pixel-space diffusion framework for single-image reflection removal.
+*Seoul, South Korea · Advisor: Prof. Tae Hyun Kim*
 
-- **Physics-based RAW-to-sRGB simulator:** Architected and optimized a linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK / ACR3 tone curve) modeling Fresnel reflectance, thin-lens defocus, double-glazing ghosting, and a randomized ISP pipeline to generate **245k training pairs** from 8.5k RAW photos and 2k HDR panoramas.
-- **Controlled scientific ablations:** Isolated linear-light vs. sRGB mixing at matched reflection strength, proving **+1.8 to +3.4 dB PSNR** gains across real benchmarks; showed that retraining published architectures (RDNet, PRISM, DSIT) on our data improves all models by up to **+2.09 dB**.
-- **Model design & restoration analysis:** Co-designed and conducted frequency-domain and detail-preservation analyses for our 0.8B pixel-space diffusion transformer + lightweight detail refiner (PDR), achieving the best average PSNR/SSIM across Real20, Nature20, and SIR2 (29.17 dB / 0.936) and **+1.53 dB PSNR** on OpenRR-1k (**37.5 ms** inference on RTX 4090, **18.7× faster** than 20B WindowSeat).
+- **Physics-based RAW-to-sRGB simulator:** Architected and optimized a large-scale linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK) modeling Fresnel reflectance, thin-lens defocus, double-glazing ghosting, and randomized ISP rendering from RAW photographs and HDR panoramas.
+- **Controlled domain ablations:** Designed controlled experiments isolating linear-light vs. sRGB mixing at matched reflection strength, demonstrating substantial cross-architecture PSNR gains across real-world benchmarks.
+- **Model design & restoration analysis:** Contributed ideas and frequency-domain / detail-preservation analyses for a compact single-step pixel-space diffusion restoration model with real-time GPU inference.
 
 ---
 
 ## Education
 
-- **CentraleSupélec, Université Paris-Saclay** — *M.Eng. (Diplôme d'Ingénieur)* *(2024 – 2027)*  
+- **CentraleSupélec, Université Paris-Saclay** — *M.Eng. (Diplôme d'Ingénieur)* *(2024 – 2028)*  
   Coursework in machine learning, deep learning, statistics, optimization, and health data science.  
-  Current GPA: 3.77/4.0
+  Current GPA: 3.69/4.0
 - **Hanyang University** — *Exchange Student* *(Mar – Jul 2026)*  
   GPA: 4.10/4.50
 - **Lycée Kléber** — *CPGE PC\** *(2022 – 2024)*  

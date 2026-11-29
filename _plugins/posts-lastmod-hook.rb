@@ -1,14 +1,7 @@
 #!/usr/bin/env ruby
 #
-# Check for changed posts
-
-Jekyll::Hooks.register :posts, :post_init do |post|
-
-  commit_num = `git rev-list --count HEAD "#{ post.path }"`
-
-  if commit_num.to_i > 1
-    lastmod_date = `git log -1 --pretty="%ad" --date=iso "#{ post.path }"`
-    post.data['last_modified_at'] = lastmod_date
-  end
-
-end
+# Disabled: prevents git commits (e.g., typo/style fixes) from automatically
+# setting `last_modified_at`, displaying "Updated <date>" on posts, and
+# populating the "Recently Updated" sidebar panel.
+# To show an update date on a specific post, set `last_modified_at: YYYY-MM-DD`
+# manually in that post's frontmatter.
