@@ -1,9 +1,11 @@
-// Damien Aupretre — research resume
+// Damien Aupretre — research resume (public, anonymized version)
+// No paper title, venue, task name or numbers in Publications / Research
+// experience while the submission is under double-blind review.
 // Build: typst compile resume.typ Damien_Aupretre_Resume.pdf
 
 #set page(
   paper: "a4",
-  margin: (x: 1.7cm, top: 1.2cm, bottom: 1.1cm),
+  margin: (x: 1.7cm, top: 1.6cm, bottom: 1.5cm),
 )
 #set text(font: "Libertinus Serif", size: 10.5pt, lang: "en", hyphenate: false)
 #set par(justify: true, leading: 0.58em, spacing: 0.62em)
@@ -12,7 +14,7 @@
 #let rule = line(length: 100%, stroke: 0.5pt + rgb("#444"))
 
 #let section(name) = {
-  v(0.95em, weak: true)
+  v(1.15em, weak: true)
   block(breakable: false)[
     #text(size: 10pt, weight: "bold", tracking: 0.12em)[#upper(name)]
     #v(-0.48em)
@@ -24,7 +26,7 @@
 // Title flush left, dates flush right, optional italic sub-line beneath.
 // The sub-line is a second grid row so it can never collide with the title.
 #let entry(title, date, detail: none) = {
-  v(0.6em, weak: true)
+  v(0.72em, weak: true)
   block(breakable: false)[
     #grid(
       columns: (1fr, auto),
@@ -67,7 +69,7 @@
 #v(0.6em)
 
 #text(size: 10.2pt)[
-  Engineering student at CentraleSupélec, working in computer vision (image
+  Master's student (M.Eng.) at CentraleSupélec, working in computer vision (image
   restoration, generative modeling).
 ]
 
@@ -80,7 +82,7 @@
   [Under review],
 )
 #items(
-  [Co-first author (VILAB, Hanyang University). Title and venue omitted to
+  [Co-first author; sole developer of the data-synthesis pipeline. Title and venue omitted to
    preserve double-blind review.],
 )
 
@@ -94,19 +96,20 @@
   detail: [Seoul, South Korea · Advisor: Prof. Tae Hyun Kim],
 )
 #items(
-  [*Physics-based RAW-to-sRGB simulator:* Architected and optimized a
-   linear-light data synthesis pipeline (Python, LibRaw, CIE XYZ, Adobe DNG SDK)
-   modeling realistic optical degradations and a randomized ISP pipeline to
-   generate large-scale synthetic training pairs from RAW photos and HDR
-   panoramas.],
-  [*Controlled scientific ablations:* Isolated linear-light vs. sRGB data
-   synthesis under matched degradation strength, demonstrating consistent PSNR
-   gains across real-world benchmarks and improved performance when retraining
-   published restoration architectures on our synthetic data.],
-  [*Model analysis & prototyping:* Diagnosed restoration failure modes in a
-   pixel-space diffusion transformer and prototyped a corrective module that
-   directly informed the final refinement architecture, achieving strong
-   restoration fidelity with fast inference on consumer GPUs.],
+  [*Idea:* Conceived and led the paper's data contribution: identified ISP
+   nonlinearity as an underexplored bottleneck in synthetic sRGB restoration
+   data and proposed transferring linear-light RAW synthesis to the sRGB
+   domain.],
+  [*Simulator:* Built the physics-based RAW-to-sRGB simulator from scratch
+   (Python, LibRaw, CIE XYZ, Adobe DNG SDK): optical degradations and a
+   randomized ISP, generating training pairs from RAW photos and HDR panoramas.],
+  [*Ablations:* Isolated linear-light vs. sRGB data synthesis under matched
+   degradation strength: consistent PSNR gains across real-world benchmarks,
+   including when retraining published restoration architectures on our
+   synthetic data.],
+  [*Model analysis:* Diagnosed restoration failure modes in a pixel-space
+   diffusion transformer and prototyped a corrective module that directly
+   informed the final refinement architecture.],
 )
 
 // ───────────────────────────────── education ────────────────────────────────
@@ -125,7 +128,9 @@
 #entry(
   [*Hanyang University* — Exchange student],
   [Mar -- Jul 2026],
-  detail: [GPA: 4.10 / 4.50.],
+)
+#items(
+  [GPA: 4.10 / 4.50.],
 )
 
 #entry(
@@ -140,7 +145,10 @@
 #entry(
   [*Deutsch-Französisches Gymnasium* (DFG/LFA) — Bilingual French--German _Abitur_],
   [2015 -- 2022],
-  detail: [Final grade 1.0 / 1.0 (highest attainable). Majors: mathematics, biology, chemistry.],
+  detail: [Majors: mathematics, biology, chemistry.],
+)
+#items(
+  [Final grade: 1.0 / 1.0 (highest attainable).],
 )
 
 // ───────────────────────────────── projects ─────────────────────────────────
@@ -152,14 +160,10 @@
   [2026],
 )
 #items(
-  [Implemented denoising diffusion in PyTorch, with a U-Net
-   denoiser trained on MNIST.],
-  [Studied the model by ablation rather than by scaling it: trained the denoiser
-   with the time conditioning removed, and compared the simple loss against the
-   ELBO weighting.],
-  [Implemented DDIM's deterministic sampler, reaching comparable fidelity in
-   5× fewer sampling steps, and added classifier-free guidance for
-   class-conditional generation.],
+  [Implemented DDPM in PyTorch (U-Net on MNIST); ablated time conditioning and
+   the simple loss vs. ELBO weighting.],
+  [Added DDIM's deterministic sampler (comparable fidelity in 5× fewer sampling
+   steps) and classifier-free guidance.],
 )
 
 #entry(
@@ -184,24 +188,6 @@
    data.],
   [Narrowed 15,000 genomic variables down to a small set of
    interpretable biomarkers per tumor class.],
-)
-
-#entry(
-  [*Word2Vec skip-gram with negative sampling, from scratch*],
-  [2025],
-)
-#items(
-  [Implemented the full training pipeline, replacing the intractable
-   full-vocabulary softmax with negative sampling.],
-)
-
-#entry(
-  [*TIPE* — independent experimental physics project, Lycée Kléber],
-  [2023],
-)
-#items(
-  [Modeled the ejection of a ping-pong ball from a water-filled cup, from
-   capillarity and buoyancy.],
 )
 
 // ───────────────────────────────── writing ──────────────────────────────────

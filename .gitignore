@@ -25,3 +25,8 @@ package-lock.json
 # Misc
 _sass/vendors
 assets/js/dist
+
+# CVs: only the public one is published; every other file in assets/cv stays local
+assets/cv/*
+!assets/cv/resume.typ
+!assets/cv/Damien_Aupretre_Resume.pdf
