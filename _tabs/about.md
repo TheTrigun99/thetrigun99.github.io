@@ -5,7 +5,7 @@ order: 5
 ---
 
 Hi, I'm **Damien Aupretre**, an engineering student at **CentraleSupélec** (Université Paris-Saclay) and currently a **Research Intern at VILAB (Hanyang University, Seoul)** advised by Prof. Tae Hyun Kim.
-My research focuses on **computer vision**, **computational photography / image restoration**, and **generative modeling** (diffusion and flow-based models).
+My research focuses on **computer vision**, **computational photography / image restoration**, and **generative modeling** (diffusion and flow-based models). I currently work on removing lens flare, specular highlights and reflections from images.
 
 ### About this blog
 
